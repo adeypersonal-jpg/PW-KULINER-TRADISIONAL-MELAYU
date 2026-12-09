@@ -46,16 +46,6 @@ Dibuat sebagai tugas mata kuliah **Perancangan Web**, Program Studi Teknik Infor
 
 Data hidangan, sejarah, dan budaya disimpan sebagai array di `script.js`.
 
-## Menambah Hidangan
-
-Tambahkan satu entri baru di array `DATA` pada `script.js` dengan format:
-
-```js
-['Nama', 'Asal', 'kategori', ['Tag 1', 'Tag 2'], 'Deskripsi', 'Bahan', 'Cerita', 'images/nama-file.jpg']
-```
-
-Kategori: `m` (Makanan Utama), `k` (Kue & Jajanan), `d` (Minuman). Gambar bersifat opsional.
-
 ## Batasan
 
 - Halaman statis, tanpa basis data atau pemrosesan sisi server
