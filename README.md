@@ -8,6 +8,9 @@ Dibuat sebagai tugas mata kuliah **Perancangan Web**, Program Studi Teknik Infor
 
 🔗 https://adeypersonal-jpg.github.io/PW-KULINER-TRADISIONAL-MELAYU/
 
+<img width="1305" height="537" alt="image" src="https://github.com/user-attachments/assets/8302c757-a608-4e18-9230-7d59e39248ba" />
+
+
 ## Fitur
 
 - **Beranda**: pengenalan singkat dan tombol menuju galeri kuliner
