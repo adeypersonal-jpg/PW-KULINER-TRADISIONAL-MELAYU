@@ -13,7 +13,7 @@ Dibuat sebagai tugas mata kuliah **Perancangan Web**, Program Studi Teknik Infor
 
 ## Fitur
 
-- **Beranda**: pengenalan singkat dan tombol menuju galeri kuliner
+- **Beranda**: pengenalan singkat & tombol menuju galeri kuliner
 - **Lini masa sejarah**: 9 tahap, dari perdagangan rempah hingga Kesultanan Riau-Lingga
 - **Galeri kuliner**: 15 hidangan (12 makanan, 3 minuman)
   - Filter kategori: Semua, Makanan Utama, Kue & Jajanan, Minuman
