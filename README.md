@@ -4,6 +4,10 @@ Website satu halaman yang memperkenalkan makanan dan minuman khas Melayu Kepulau
 
 Dibuat sebagai tugas mata kuliah **Perancangan Web**, Program Studi Teknik Informatika, Universitas Maritim Raja Ali Haji (UMRAH), 2026.
 
+## Demo
+
+🔗 https://adeypersonal-jpg.github.io/PW-KULINER-TRADISIONAL-MELAYU/
+
 ## Fitur
 
 - **Beranda**: pengenalan singkat dan tombol menuju galeri kuliner
@@ -38,22 +42,6 @@ Dibuat sebagai tugas mata kuliah **Perancangan Web**, Program Studi Teknik Infor
 ```
 
 Data hidangan, sejarah, dan budaya disimpan sebagai array di `script.js`.
-
-## Cara Menjalankan
-
-1. Clone repository ini:
-   ```bash
-   git clone https://github.com/<username>/<nama-repo>.git
-   ```
-2. Masuk ke folder proyek:
-   ```bash
-   cd <nama-repo>
-   ```
-3. Buka `index.html` di browser, atau jalankan server lokal:
-   ```bash
-   python -m http.server 8000
-   ```
-   Lalu buka `http://localhost:8000`.
 
 ## Menambah Hidangan
 
