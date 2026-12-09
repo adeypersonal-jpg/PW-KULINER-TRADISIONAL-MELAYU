@@ -1,0 +1,553 @@
+/* Tema: hijau tua + emas. Prinsip CRAP:
+   C = Contrast (emas/putih di atas hijau, judul serif vs isi sans)
+   R = Repetition (satu komponen kartu, chip, pola tumpal, jarak 8px)
+   A = Alignment (grid 4 kolom, judul seksi rata tengah, kartu rata kiri)
+   P = Proximity (elemen terkait dikelompokkan, jarak antar-seksi lebih besar) */
+
+/* ========== Variabel & Reset ========== */
+:root {
+  --g1: #1b5e30;
+  --g2: #2a5a2e;
+  --g3: #164a26;
+  --gold: #f2b705;
+  --ink: #1f2a22;
+  --bg: #eef5ef;
+  --card: #fafaf5;
+  --muted: #4b5a4f;
+  --r: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+}
+
+body {
+  font: 400 15px/1.6 Inter, system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--g1);
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ========== Utilitas ========== */
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.narrow {
+  max-width: 640px;
+}
+
+.center {
+  text-align: center;
+}
+
+/* ========== Navigasi ========== */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--g1);
+}
+
+.nav-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 56px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font: 700 16px 'Playfair Display', serif;
+  color: #fff;
+  text-decoration: none;
+}
+
+.nav nav {
+  display: flex;
+  gap: 24px;
+}
+
+.nav nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.nav nav a:hover,
+.nav nav a.on {
+  color: var(--gold);
+}
+
+/* ========== Hero ========== */
+.hero {
+  background: linear-gradient(160deg, var(--g1), var(--g3));
+  color: #fff;
+  text-align: center;
+  padding: 120px 24px 110px;
+  position: relative;
+}
+
+.hero h1 {
+  color: #fff;
+  font-size: clamp(36px, 7vw, 60px);
+  margin-bottom: 12px;
+}
+
+.hero .sub {
+  font: 600 clamp(16px, 2.5vw, 20px) 'Playfair Display', serif;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.hero .lead {
+  max-width: 520px;
+  margin: 0 auto 28px;
+  font-size: 14px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: #1a1a1a;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 12px 28px;
+  border-radius: 99px;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* ========== Pola Tumpal ========== */
+.tumpal {
+  height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpath d='M0 10L5 0l5 10z' fill='%23f2b705'/%3E%3Cpath d='M10 10l5-10 5 10z' fill='%231b5e30'/%3E%3C/svg%3E") repeat-x bottom;
+}
+
+.hero .tumpal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.tumpal.top {
+  transform: scaleY(-1);
+}
+
+/* ========== Seksi ========== */
+.sec {
+  padding: 64px 0 0;
+}
+
+.sec.light {
+  background: #fff;
+}
+
+.sec.tint {
+  background: var(--bg);
+  padding-bottom: 64px;
+}
+
+#tentang {
+  padding-bottom: 0;
+}
+
+#tentang .wrap {
+  padding-bottom: 56px;
+}
+
+#budaya {
+  background: var(--bg);
+}
+
+#budaya .tumpal.top {
+  margin-top: -64px;
+  margin-bottom: 64px;
+}
+
+#sejarah {
+  padding-bottom: 0;
+}
+
+#sejarah .wrap {
+  padding-bottom: 56px;
+}
+
+h2 {
+  font-size: clamp(26px, 4vw, 34px);
+  margin-bottom: 12px;
+}
+
+.intro {
+  max-width: 620px;
+  margin: 0 auto 36px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.sec p + p {
+  margin-top: 12px;
+}
+
+.sec .narrow p {
+  color: var(--muted);
+}
+
+/* ========== Timeline ========== */
+.timeline {
+  list-style: none;
+  max-width: 520px;
+  margin: 0 auto;
+  padding-left: 28px;
+  border-left: 3px solid var(--gold);
+}
+
+.timeline li {
+  position: relative;
+  background: var(--card);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -39px;
+  top: 16px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--gold);
+}
+
+.timeline h3 {
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+
+.timeline p {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* ========== Toolbar (filter & pencarian) ========== */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  font: 600 12px Inter, sans-serif;
+  color: var(--g1);
+  background: #fff;
+  border: 1.5px solid var(--g1);
+  border-radius: 99px;
+  padding: 7px 16px;
+  cursor: pointer;
+}
+
+.chip.on {
+  background: var(--g1);
+  color: #fff;
+}
+
+#q {
+  font: 400 13px Inter, sans-serif;
+  width: min(100%, 300px);
+  padding: 9px 18px;
+  border: 1.5px solid var(--g1);
+  border-radius: 99px;
+  background: #fff;
+}
+
+/* ========== Grup & Kartu ========== */
+.grup h3 {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.grup h3::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 3px;
+  background: var(--gold);
+  margin-top: 6px;
+}
+
+.grup {
+  margin-bottom: 36px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--r);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(22, 74, 38, 0.12);
+  cursor: pointer;
+  text-align: left;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s;
+}
+
+.card:hover {
+  box-shadow: 0 6px 18px rgba(22, 74, 38, 0.22);
+}
+
+.thumb {
+  height: 96px;
+  background: linear-gradient(135deg, var(--g1) 10%, var(--gold) 85%);
+  position: relative;
+  background-size: cover;
+  background-position: center;
+}
+
+.thumb span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--g2);
+  color: #fff;
+  font: 600 11px Inter, sans-serif;
+  padding: 7px 14px;
+}
+
+.card .body {
+  padding: 14px 14px 16px;
+}
+
+.card h4 {
+  font: 700 17px 'Playfair Display', serif;
+  color: var(--g1);
+  margin-bottom: 2px;
+}
+
+.asal {
+  font: 600 11.5px Inter, sans-serif;
+  color: var(--g1);
+  margin-bottom: 6px;
+}
+
+.card p {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tags span {
+  font: 500 10.5px Inter, sans-serif;
+  color: var(--g1);
+  border: 1px solid var(--gold);
+  background: #fffdf0;
+  border-radius: 99px;
+  padding: 2px 10px;
+}
+
+.kosong {
+  text-align: center;
+  color: var(--muted);
+  padding: 40px 0;
+}
+
+/* ========== Budaya ========== */
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto 56px;
+}
+
+.grid3 article {
+  background: var(--card);
+  border-radius: 12px;
+  border-top: 3px solid var(--gold);
+  padding: 18px 20px;
+  box-shadow: 0 2px 8px rgba(22, 74, 38, 0.1);
+}
+
+.grid3 h3 {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.grid3 p {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* ========== Footer ========== */
+.foot {
+  background: var(--g3);
+  color: #e6efe8;
+  padding: 40px 0 24px;
+  font-size: 12.5px;
+}
+
+.foot h3 {
+  color: var(--gold);
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.foot ul {
+  list-style: none;
+  margin-bottom: 24px;
+  display: grid;
+  gap: 4px;
+}
+
+.copy {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 14px;
+  font-size: 11.5px;
+}
+
+/* ========== Modal ========== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 30, 15, 0.65);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.dialog {
+  background: #fff;
+  border-radius: var(--r);
+  max-width: 460px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+  position: relative;
+  animation: buka 0.2s ease-out;
+}
+
+.dialog .thumb {
+  height: 150px;
+}
+
+.dialog .body {
+  padding: 18px 22px 22px;
+}
+
+.dialog h3 {
+  font-size: 22px;
+}
+
+.dialog .body p {
+  font-size: 13.5px;
+  margin-bottom: 10px;
+}
+
+.x {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--gold);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+@keyframes buka {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+/* ========== Responsif & Aksesibilitas ========== */
+@media (max-width: 720px) {
+  .nav nav {
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .nav-in {
+    padding: 8px 24px;
+    height: auto;
+  }
+
+  .hero {
+    padding: 80px 20px 80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

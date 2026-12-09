@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Warisan Kuliner Melayu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- ========== Navigasi ========== -->
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a href="#beranda" class="logo">Warisan Kuliner Melayu</a>
+        <nav aria-label="Navigasi utama">
+          <a href="#beranda">Beranda</a>
+          <a href="#sejarah">Sejarah</a>
+          <a href="#makanan">Makanan</a>
+          <a href="#minuman">Minuman</a>
+          <a href="#budaya">Budaya</a>
+          <a href="#tentang">Tentang</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ========== Beranda ========== -->
+      <section id="beranda" class="hero">
+        <h1>Warisan Kuliner Melayu</h1>
+        <p class="sub">Budaya &amp; Sejarah Makanan dan Minuman Khas Melayu</p>
+        <p class="lead">
+          Dari dapur kerajaan hingga warung pesisir, setiap hidangan Melayu
+          menyimpan cerita tentang pelayaran, rempah, dan keramahan.
+        </p>
+        <a class="btn" href="#galeri">Jelajahi Kuliner</a>
+        <div class="tumpal"></div>
+      </section>
+
+      <!-- ========== Sejarah ========== -->
+      <section id="sejarah" class="sec light">
+        <div class="wrap">
+          <h2 class="center">Sejarah Kuliner Melayu</h2>
+          <p class="intro center">
+            Cita rasa Melayu terbentuk selama berabad-abad di jalur perdagangan
+            Selat Malaka, tempat berbagai bangsa bertemu dan bertukar bahan
+            serta cara memasak.
+          </p>
+          <ol class="timeline" id="timeline"></ol>
+        </div>
+        <div class="tumpal"></div>
+      </section>
+
+      <!-- ========== Galeri ========== -->
+      <section id="galeri" class="sec tint">
+        <div class="wrap">
+          <h2 class="center">Galeri Kuliner</h2>
+          <p class="intro center">
+            Pilih kategori atau ketik nama hidangan, lalu klik kartu untuk
+            membaca cerita lengkapnya.
+          </p>
+          <div class="toolbar">
+            <div
+              class="chips"
+              role="group"
+              aria-label="Filter kategori"
+              id="chips"
+            >
+              <button class="chip on" data-f="semua">Semua</button>
+              <button class="chip" data-f="m">Makanan Utama</button>
+              <button class="chip" data-f="k">Kue &amp; Jajanan</button>
+              <button class="chip" data-f="d">Minuman</button>
+            </div>
+            <input
+              id="q"
+              type="search"
+              placeholder="Cari hidangan, bahan, atau daerah..."
+              aria-label="Cari hidangan"
+            />
+          </div>
+          <div id="hasil"></div>
+        </div>
+      </section>
+
+      <!-- ========== Budaya ========== -->
+      <section id="budaya" class="sec light">
+        <div class="tumpal top"></div>
+        <div class="wrap">
+          <h2 class="center">Budaya &amp; Filosofi</h2>
+          <p class="intro center">
+            Bagi masyarakat Melayu, makanan bukan sekadar pengisi perut,
+            melainkan cara menghormati tamu, menjaga hubungan, dan merayakan
+            peristiwa penting.
+          </p>
+          <div class="grid3" id="budayaGrid"></div>
+        </div>
+        <div class="tumpal"></div>
+      </section>
+
+      <!-- ========== Tentang ========== -->
+      <section id="tentang" class="sec">
+        <div class="wrap narrow center">
+          <h2>Tentang</h2>
+          <p>
+            Halaman ini disusun sebagai pengenalan budaya untuk menumbuhkan
+            kebanggaan terhadap warisan kuliner Melayu.
+          </p>
+          <p>
+            Penulisan sejarah dibuat secara umum agar tidak mengimpikan lebih
+            dari yang diketahui. Setiap daerah dapat memiliki resep dan cerita
+            asal-usul yang berbeda, sehingga pembaca dianjurkan menelusuri
+            sumber lokal untuk mengetahui versi yang paling sesuai.
+          </p>
+        </div>
+        <div class="tumpal"></div>
+      </section>
+    </main>
+
+    <!-- ========== Footer ========== -->
+    <footer class="foot">
+      <div class="wrap">
+        <h3>Sumber Referensi</h3>
+        <ul>
+          <li>
+            Dewan Bahasa dan Pustaka Malaysia, kajian makanan dan adat Melayu.
+          </li>
+          <li>
+            Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi RI, data
+            Warisan Budaya Takbenda Indonesia.
+          </li>
+          <li>
+            Dinas Kebudayaan dan Dinas Pariwisata di Kepulauan Riau, dan Bangka
+            Belitung.
+          </li>
+          <li>
+            Pustaka tentang sejarah Kesultanan Malaka, Johor-Riau, dan
+            Riau-Lingga.
+          </li>
+        </ul>
+        <p class="copy">
+          © 2026 Warisan Kuliner Melayu. Seluruh hak cipta dilindungi.
+        </p>
+      </div>
+    </footer>
+
+    <!-- ========== Modal detail hidangan ========== -->
+    <div class="modal" id="modal" hidden>
+      <div
+        class="dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="mJudul"
+      >
+        <button class="x" id="tutup" aria-label="Tutup">×</button>
+        <div class="thumb" id="mThumb"></div>
+        <div class="body">
+          <h3 id="mJudul"></h3>
+          <p class="asal" id="mAsal"></p>
+          <p id="mDesc"></p>
+          <p><strong>Bahan utama:</strong> <span id="mBahan"></span></p>
+          <p><strong>Cerita:</strong> <span id="mCerita"></span></p>
+          <div class="tags" id="mTags"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
