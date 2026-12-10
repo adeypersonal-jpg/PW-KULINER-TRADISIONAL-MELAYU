@@ -436,7 +436,9 @@ h2 {
   color: var(--muted);
 }
 
-/* ========== Footer ========== */
+/* ========== Footer ========== 
+Mengatur bagian paling bawah website, termasuk sumber referensi sama hak cipta*/
+
 .foot {
   background: var(--g3);
   color: #e6efe8;
@@ -520,6 +522,7 @@ h2 {
   cursor: pointer;
 }
 
+/*membuat animasi pas modal dibuka */
 @keyframes buka {
   from {
     opacity: 0;
@@ -528,6 +531,8 @@ h2 {
 }
 
 /* ========== Responsif & Aksesibilitas ========== */
+
+/*website harus tetap nyaman dibuka di laptop maupun HP*/
 @media (max-width: 720px) {
   .nav nav {
     gap: 14px;
@@ -544,6 +549,7 @@ h2 {
   }
 }
 
+/* buat ngurangi animasi bagi pengguna yang mengatur perangkatnya untuk mengurangi gerakan visual.*/
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
