@@ -265,10 +265,12 @@ const tags = d =>
 const kartu = (d, i) =>
   `<button class="card" data-i="${i}">${thumb(d, true)}<div class="body"><h4>${esc(d[0])}</h4><p class="asal">${esc(d[1])}</p><p>${esc(d[4])}</p>${tags(d)}</div></button>`;
 
-const grup = (judul, arr) =>
-  arr.length
-    ? `<div class="grup" id="${judul === 'Minuman' ? 'minuman' : 'makanan'}"><h3>${judul} (${arr.length})</h3><div class="cards">${arr.map(d => kartu(d, DATA.indexOf(d))).join('')}</div></div>`
-    : '';
+const grup = (judul, arr, id) =>
+  `<div class="grup" id="${id}"><h3>${judul} (${arr.length})</h3>${
+    arr.length
+      ? `<div class="cards">${arr.map(d => kartu(d, DATA.indexOf(d))).join('')}</div>`
+      : '<p class="kosong">Tidak ada hidangan yang cocok pada bagian ini.</p>'
+  }</div>`;
 
 function render() {
   const q = kata.trim().toLowerCase();
@@ -278,17 +280,16 @@ function render() {
     (!q || [d[0], d[1], d[4], d[5], d[3].join(' ')].join(' ').toLowerCase().includes(q))
   );
 
-  let html = '';
-  if (q) {
-    html = grup(`Hasil pencarian "${kata.trim()}"`, cocok);
-  } else if (filter === 'semua') {
-    html = grup('Makanan', cocok.filter(d => d[2] !== 'd')) +
-           grup('Minuman', cocok.filter(d => d[2] === 'd'));
-  } else {
-    html = grup(NAMA[filter], cocok);
-  }
+  const makanan = cocok.filter(d => d[2] !== 'd');
+  const minuman = cocok.filter(d => d[2] === 'd');
+  const judulMakanan = filter === 'm' || filter === 'k' ? NAMA[filter] : 'Makanan';
+  const judulPencarian = q
+    ? `<p class="intro">Hasil pencarian "${esc(kata.trim())}"</p>`
+    : '';
 
-  $('#hasil').innerHTML = html || '<p class="kosong">Tidak ada hidangan yang cocok. Coba kata kunci lain atau pilih kategori Semua.</p>';
+  $('#hasil').innerHTML = judulPencarian +
+    grup(judulMakanan, makanan, 'makanan') +
+    grup('Minuman', minuman, 'minuman');
 }
 
 $('#chips').addEventListener('click', e => {
@@ -304,7 +305,6 @@ $('#q').addEventListener('input', e => {
   kata = e.target.value;
   render();
 });
-
 /* ==========================================================
    MODAL
    ========================================================== */
@@ -358,22 +358,20 @@ document.addEventListener('keydown', e => {
 
 const links = [...document.querySelectorAll('.nav nav a')];
 
-const io = new IntersectionObserver(
-  es => es.forEach(en => {
-    if (en.isIntersecting) {
-      links.forEach(a =>
-        a.classList.toggle(
-          'on',
-          a.getAttribute('href') === '#' + (en.target.id === 'galeri' ? 'makanan' : en.target.id)
-        )
-      );
-    }
-  }),
-  { rootMargin: '-40% 0px -55% 0px' }
-);
+function menuAktif() {
+  const batas = window.innerHeight * 0.4;
+  let aktif = 'beranda';
 
-['beranda', 'sejarah', 'galeri', 'budaya', 'tentang']
-  .forEach(id => io.observe(document.getElementById(id)));
+  ['beranda', 'sejarah', 'makanan', 'minuman', 'budaya', 'tentang'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= batas) aktif = id;
+  });
+
+  links.forEach(a => a.classList.toggle('on', a.hash === '#' + aktif));
+}
+
+window.addEventListener('scroll', menuAktif);
+menuAktif();
 
 /* ==========================================================
    INISIALISASI
