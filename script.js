@@ -25,8 +25,8 @@ const DATA = [
     'Kepulauan Riau',
     'm',
     ['Makanan Utama', 'Sarapan'],
-    'Mi kuning yang disiram kuah kental berbahan ikan dan kacang sehingga bertekstur \'lendir\'. Lazim ditambah tauge, telur, dan sambal.',
-    'Mi kuning, ikan, kacang tanah, tauge, telur',
+    'Mi kuning yang disiram kuah kacang dan ubi yang kental sehingga bertekstur \'lendir\'. Lazim disajikan dengan tauge, telur rebus, dan sambal.',
+    'Mi kuning, kacang tanah, ubi jalar, tauge, telur',
     'Dikenal sebagai sarapan khas Tanjungpinang dan sekitarnya.',
     'images/Mi Lendir.jpg'
   ],
@@ -111,14 +111,14 @@ const DATA = [
     'images/Roti Jala.jpeg'
   ],
   [
-    'Bubur Pedas',
-    'Sambas dan dunia Melayu',
+    'Mi Tarempa',
+    'Tarempa, Kepulauan Anambas',
     'm',
-    ['Makanan Utama', 'Ramadan'],
-    'Bubur beras gurih berisi aneka sayur dan rempah dengan rasa pedas. Biasanya ditaburi kacang dan ikan teri.',
-    'Beras, kelapa sangrai, kangkung, kacang, cabai',
-    'Sering dibagikan di masjid saat bulan puasa.',
-    'images/Bubur Pedas.jpg'
+    ['Makanan Utama', 'Hasil Laut'],
+    'Mi berbentuk pipih dengan bumbu merah yang gurih dan pedas, dipadukan dengan potongan ikan tongkol. Tersedia dalam versi basah, lembap, atau kering.',
+    'Mi pipih, ikan tongkol, cabai, bawang, tauge',
+    'Berasal dari Tarempa di Kepulauan Anambas dan kini mudah dijumpai di berbagai daerah Kepri.',
+    'images/Mi Tarempa.jpg'
   ],
   [
     'Lendot',
