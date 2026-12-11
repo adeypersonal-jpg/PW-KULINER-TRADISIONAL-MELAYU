@@ -31,21 +31,6 @@ Dibuat sebagai tugas mata kuliah **Perancangan Web**, Program Studi Teknik Infor
 - JavaScript (vanilla, tanpa framework)
 - Google Fonts: Inter dan Playfair Display
 
-## Struktur Folder
-
-```
-.
-├── index.html
-├── style.css
-├── script.js
-└── images/
-    ├── Laksa.webp
-    ├── Mi Lendir.jpg
-    └── ...
-```
-
-Data hidangan, sejarah, dan budaya disimpan sebagai array di `script.js`.
-
 ## Batasan
 
 - Halaman statis, tanpa basis data atau pemrosesan sisi server
