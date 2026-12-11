@@ -1,6 +1,6 @@
 # Warisan Kuliner Melayu
 
-Website satu halaman yg memperkenalkan makanan dan minuman khas Melayu Kepulauan Riau, lengkap dengan sejarah dan nilai budayanya.
+Website satu halaman yang memperkenalkan makanan dan minuman khas Melayu Kepulauan Riau, lengkap dengan sejarah dan nilai budayanya.
 
 Dibuat sebagai tugas mata kuliah **Perancangan Web**, Program Studi Teknik Informatika, Universitas Maritim Raja Ali Haji (UMRAH), 2026.
 
