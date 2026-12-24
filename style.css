@@ -411,9 +411,9 @@ h2 {
 
 /* ========== Budaya ========== */
 .grid3 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   max-width: 900px;
   margin: 0 auto 56px;
 }
